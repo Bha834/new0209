@@ -1,0 +1,6 @@
+
+
+docker-compose up --build
+
+
+kubectl apply -f ecommerce-microservice.yml

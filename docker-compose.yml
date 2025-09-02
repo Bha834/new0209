@@ -1,0 +1,44 @@
+version: "3.9"
+
+services:
+  auth_service:
+    build: ./auth_service
+    container_name: auth_service
+    ports:
+      - "5001:5001"
+
+  profile_service:
+    build: ./profile_service
+    container_name: profile_service
+    ports:
+      - "5002:5002"
+
+  product_service:
+    build: ./product_service
+    container_name: product_service
+    ports:
+      - "5003:5003"
+
+  cart_service:
+    build: ./cart_service
+    container_name: cart_service
+    ports:
+      - "5004:5004"
+
+  buy_service:
+    build: ./buy_service
+    container_name: buy_service
+    ports:
+      - "5005:5005"
+
+  nginx:
+    build: ./nginx
+    container_name: nginx
+    ports:
+      - "80:80"
+    depends_on:
+      - auth_service
+      - profile_service
+      - product_service
+      - cart_service
+      - buy_service
